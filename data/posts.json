@@ -1,0 +1,53 @@
+[
+  {
+    "id": "1",
+    "title": "The Art of Glassmorphism in Modern UI Design",
+    "slug": "art-of-glassmorphism-modern-ui",
+    "summary": "Discover how backdrop-filter, subtle borders, and multi-layered translucent surfaces can create stunning, premium visual interfaces.",
+    "content": "Glassmorphism has taken the digital design world by storm. Characterized by its frosted-glass aesthetic, this style relies on transparency, background blurring, and delicate borders to create depth and hierarchy. Let's dive into how you can master it.\n\n### The Core CSS Recipe\n\nTo achieve a perfect glassmorphic look, you need three key ingredients:\n\n1. **Background opacity:** A semi-transparent background color (usually white or dark gray depending on the mode).\n2. **Backdrop blur:** Using the CSS `backdrop-filter: blur()` property to blur the content beneath the card.\n3. **A subtle border:** A thin, semi-transparent border that defines the edge of the shape, mimicking the light reflection off glass edges.\n\nHere is the standard CSS recipe:\n\n```css\n.glass-card {\n  background: rgba(255, 255, 255, 0.05);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  border-radius: 16px;\n  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);\n}\n```\n\n### Designing for Depth\n\nGlassmorphism doesn't work in isolation. For the blur effect to shine, you need a dynamic, colorful background. Placing circular gradients or vibrant abstract shapes behind your glass panels is essential. This creates a multi-layered parallax effect that gives your UI a premium, tactile feel.\n\nStay tuned for our next article where we explore combining glassmorphism with advanced micro-animations!",
+    "category": "Design",
+    "tags": [
+      "CSS",
+      "UI/UX",
+      "Glassmorphism"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=60",
+    "date": "2026-05-28",
+    "readTime": "3 min read",
+    "author": "Elena Rostova"
+  },
+  {
+    "id": "2",
+    "title": "Why We Chose a Database-Free JSON Architecture",
+    "slug": "database-free-json-architecture",
+    "summary": "When building small to medium applications, eliminating database configurations can lead to instant performance gains and simplified deployments.",
+    "content": "In a world dominated by PostgreSQL, MongoDB, and Redis, choosing to build without a formal database server might seem like a step backward. However, for a wide range of use cases—like personal portfolios, blogs, documentation sites, and internal tools—a database-free JSON architecture is incredibly powerful.\n\n### The Simplicity of JSON Files\n\nWhen your app data is saved in a simple `posts.json` file, you gain several massive advantages:\n\n- **Zero configuration:** No connection strings, no database migrations, and no credentials to manage.\n- **Direct versioning:** Your database content can live directly in your Git repository. Want to rollback a blog post? Just use `git revert`.\n- **Unmatched speed for reads:** Reading a file once and caching it in memory makes API response times near-instantaneous (under 5 milliseconds).\n\n### How to Handle Writes Safely\n\nOne common concern with using file-based storage is concurrent write safety. If two users edit posts at the exact same millisecond, you risk corrupting the file. \n\nIn Node.js, we can prevent this easily by using synchronous file writing (`fs.writeFileSync`), using lock mechanisms, or writing to a temporary file first and renaming it. For a simple admin blog where updates are infrequent, a simple helper structure is more than sufficient:\n\n```javascript\nconst fs = require('fs');\nconst path = require('path');\n\nconst DATA_PATH = path.join(__dirname, 'data', 'posts.json');\n\nfunction savePosts(posts) {\n  fs.writeFileSync(DATA_PATH, JSON.stringify(posts, null, 2), 'utf-8');\n}\n```\n\nThis simple setup keeps code easy to read and maintain while giving you all the capabilities of a dynamic API.",
+    "category": "Architecture",
+    "tags": [
+      "Node.js",
+      "Express",
+      "Backend"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=60",
+    "date": "2026-05-29",
+    "readTime": "4 min read",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "id": "3",
+    "title": "Mastering Vanilla CSS Custom Properties",
+    "slug": "mastering-vanilla-css-custom-properties",
+    "summary": "CSS Variables are much more than a replacement for Sass variables. Learn how to leverage them for dynamic themes, real-time styling, and responsive code.",
+    "content": "CSS custom properties (often called CSS variables) have changed stylesheet architecture forever. Unlike preprocessor variables (like Sass or Less), CSS variables exist in the browser. This means they can be updated dynamically at runtime using JavaScript, manipulated through media queries, and inherited down the DOM tree.\n\n### The Scope Advantage\n\nVariables defined in `:root` are globally available, but you can override them inside specific classes or media queries. This makes theme switching incredibly elegant:\n\n```css\n:root {\n  --primary: #6366f1;\n  --background: #ffffff;\n  --text: #1f2937;\n}\n\n@media (prefers-color-scheme: dark) {\n  :root {\n    --background: #0f0f15;\n    --text: #f3f4f6;\n  }\n}\n```\n\nWith just a few lines of code, the entire site switches themes based on system preferences, with no JS required!\n\n### Interactivity with JavaScript\n\nBecause CSS custom properties are part of the CSSOM, you can read and write them using Javascript:\n\n```javascript\n// Read a variable\nconst primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');\n\n// Write a variable (e.g. tracking the cursor for interactive light effects)\ndocument.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);\n```\n\nThis bridge between styling and scripting allows for immersive micro-interactions that feel incredibly premium and responsive to user input.",
+    "category": "Coding",
+    "tags": [
+      "CSS",
+      "Web Design",
+      "Frontend"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=60",
+    "date": "2026-05-30",
+    "readTime": "5 min read",
+    "author": "Aria Bennett"
+  }
+]

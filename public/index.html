@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zap // Premium Creative Blog</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Header Navigation -->
+  <header class="app-header">
+    <div class="container header-container">
+      <a href="#/" class="logo">
+        <span class="logo-accent">ZAP</span><span class="logo-divider">//</span><span class="logo-sub">BLOG</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#/" class="nav-link active" id="nav-home"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#/admin" class="nav-link" id="nav-admin"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="#/new" class="btn btn-primary btn-nav"><i class="fa-solid fa-plus"></i> Write Post</a>
+      </nav>
+      <button class="mobile-nav-toggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer">
+    <div class="drawer-header">
+      <div class="logo">
+        <span class="logo-accent">ZAP</span><span class="logo-divider">//</span><span class="logo-sub">BLOG</span>
+      </div>
+      <button class="drawer-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-links">
+      <a href="#/" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="#/admin" class="drawer-link"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="#/new" class="btn btn-primary drawer-btn"><i class="fa-solid fa-plus"></i> Write Post</a>
+    </div>
+  </div>
+  <div class="drawer-overlay"></div>
+
+  <!-- Main Content Container -->
+  <main class="main-content container">
+    
+    <!-- SECTION 1: FEED VIEW (Home) -->
+    <section id="view-feed" class="app-view">
+      <!-- Hero/Featured Post Banner (Populated via JS) -->
+      <div id="featured-hero-container"></div>
+
+      <!-- Search & Filters Container -->
+      <div class="filter-panel glass-panel">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search articles by title, content, or tags...">
+          <button id="search-clear-btn" class="search-clear-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="category-filters" id="category-filters-container">
+          <!-- Populated Dynamically: All, Design, Coding, Tech, etc. -->
+        </div>
+      </div>
+
+      <!-- Feed Grid -->
+      <div class="feed-header">
+        <h2 class="section-title">Latest Publications</h2>
+        <span class="posts-count" id="posts-count-badge">0 Articles</span>
+      </div>
+      
+      <div id="posts-grid" class="posts-grid">
+        <!-- Loader / Empty State / Cards Rendered dynamically here -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: READ DETAIL VIEW -->
+    <section id="view-post-detail" class="app-view" style="display: none;">
+      <div class="post-detail-actions">
+        <a href="#/" class="btn btn-secondary btn-back"><i class="fa-solid fa-arrow-left"></i> Back to feed</a>
+        <div class="admin-only-actions">
+          <a href="" id="edit-post-btn" class="btn btn-outline-info"><i class="fa-solid fa-pen-to-square"></i> Edit</a>
+          <button id="delete-post-btn" class="btn btn-outline-danger"><i class="fa-solid fa-trash"></i> Delete</button>
+        </div>
+      </div>
+
+      <article class="post-article glass-panel">
+        <div class="post-hero-image-wrapper">
+          <img id="detail-cover-image" src="" alt="" class="post-detail-cover">
+          <div class="post-hero-image-overlay"></div>
+        </div>
+        <div class="post-detail-header">
+          <div class="post-metadata">
+            <span id="detail-category" class="post-category-tag">Category</span>
+            <span class="meta-item"><i class="fa-solid fa-calendar"></i> <span id="detail-date">Date</span></span>
+            <span class="meta-item"><i class="fa-solid fa-clock"></i> <span id="detail-read-time">Read Time</span></span>
+          </div>
+          <h1 id="detail-title" class="post-detail-title">Blog Post Title</h1>
+          <div class="post-author-box">
+            <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="author-info">
+              <span class="author-name" id="detail-author">Author Name</span>
+              <span class="author-title">Contributor</span>
+            </div>
+          </div>
+        </div>
+        <hr class="post-divider">
+        <div id="detail-content" class="post-detail-content markdown-body">
+          <!-- Rendered Article Content -->
+        </div>
+        <div class="post-detail-footer">
+          <div class="post-tags" id="detail-tags-container">
+            <!-- Tags rendered dynamically -->
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 3: WRITE/EDIT EDITOR VIEW -->
+    <section id="view-editor" class="app-view" style="display: none;">
+      <div class="editor-header-actions">
+        <a href="#/" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Cancel</a>
+      </div>
+
+      <div class="editor-container glass-panel">
+        <div class="editor-title-bar">
+          <h2 id="editor-view-title"><i class="fa-solid fa-feather-pointed"></i> Craft New Article</h2>
+          <p class="editor-subtitle">Express your thoughts with Markdown support</p>
+        </div>
+        
+        <form id="editor-form" class="editor-form">
+          <input type="hidden" id="form-post-id" value="">
+          
+          <div class="form-grid">
+            <div class="form-group form-group-title">
+              <label for="form-title">Article Title</label>
+              <input type="text" id="form-title" placeholder="Enter a catchy title..." required autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+              <label for="form-category">Category</label>
+              <select id="form-category">
+                <option value="Design">Design</option>
+                <option value="Coding">Coding</option>
+                <option value="Architecture">Architecture</option>
+                <option value="Tech">Tech</option>
+                <option value="Life">Life</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="form-summary">Short Summary</label>
+            <input type="text" id="form-summary" placeholder="Brief hook to capture reader interest (150 chars max)...">
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="form-author">Author Name</label>
+              <input type="text" id="form-author" placeholder="Your name..." value="Antigravity Dev">
+            </div>
+
+            <div class="form-group">
+              <label for="form-cover">Cover Image URL</label>
+              <input type="url" id="form-cover" placeholder="Unsplash URL (optional)...">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="form-tags">Tags (comma-separated)</label>
+            <input type="text" id="form-tags" placeholder="e.g., CSS, Javascript, Backend">
+          </div>
+
+          <div class="form-group">
+            <div class="content-label-row">
+              <label for="form-content">Article Content (Markdown Enabled)</label>
+              <div class="editor-tabs">
+                <button type="button" class="editor-tab active" id="btn-tab-write"><i class="fa-solid fa-code"></i> Write</button>
+                <button type="button" class="editor-tab" id="btn-tab-preview"><i class="fa-solid fa-eye"></i> Preview</button>
+              </div>
+            </div>
+            
+            <div class="editor-textarea-wrapper">
+              <textarea id="form-content" rows="12" placeholder="Write your post content using standard markdown here..." required></textarea>
+              <div id="editor-preview-pane" class="markdown-body" style="display: none;">
+                <!-- Live markdown preview rendered here -->
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="btn-editor-cancel" class="btn btn-secondary">Cancel</button>
+            <button type="submit" id="btn-editor-submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Publish Post</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DASHBOARD/ADMIN VIEW -->
+    <section id="view-admin" class="app-view" style="display: none;">
+      <div class="admin-header-row">
+        <div>
+          <h2 class="section-title">Manager Dashboard</h2>
+          <p class="section-subtitle">Oversee, edit, and organize all publications</p>
+        </div>
+        <a href="#/new" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Write Article</a>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card glass-panel">
+          <div class="stat-icon icon-purple"><i class="fa-solid fa-newspaper"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Total Articles</span>
+            <span class="stat-value" id="stats-total-posts">0</span>
+          </div>
+        </div>
+        <div class="stat-card glass-panel">
+          <div class="stat-icon icon-blue"><i class="fa-solid fa-tags"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Categories Used</span>
+            <span class="stat-value" id="stats-total-categories">0</span>
+          </div>
+        </div>
+        <div class="stat-card glass-panel">
+          <div class="stat-icon icon-green"><i class="fa-solid fa-feather"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Total Authors</span>
+            <span class="stat-value" id="stats-total-authors">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Table -->
+      <div class="admin-table-wrapper glass-panel">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Author</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-posts-table-body">
+            <!-- Loaded dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-wrapper" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3>Confirm Deletion</h3>
+        <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to permanently delete "<strong id="delete-modal-post-title">Post Title</strong>"? This action is irreversible.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="delete-modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="delete-modal-confirm" class="btn btn-danger">Delete Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client Script -->
+  <script src="/app.js"></script>
+</body>
+</html>
